@@ -154,7 +154,7 @@ body[data-theme="dark"] footer{border-color:var(--line)}
     };
     $("dev-list").innerHTML = developmentSites.map(site => `
       <a class="site-card dev-card" href="${esc(developmentUrls[site.name] || "#")}" target="_blank" rel="noopener noreferrer">
-        <div class="card-top"><div class="site-icon">${esc(site.icon)}</div><span class="external" aria-hidden="true">↗</span></div>
+        <div class="card-top"><div class="site-icon">${esc(site.icon)}</div></div>
         <h3>${esc(site.name)}</h3>
         <p>${esc(site.description)}</p>
         <div class="card-bottom"><span class="dev-status">В разработке</span></div>

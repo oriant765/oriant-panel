@@ -184,7 +184,19 @@ body[data-theme="dark"] footer{border-color:var(--line)}
     $("railway-list").innerHTML = "";
     try {
       const result = await api("/api/railway/credits");
-      const accounts = result.accounts || [];
+      const accounts = [...(result.accounts || [])];
+      // Сначала показываем сервисы с наименьшим остатком средств.
+      const remainingBalance = account => {
+        if (!account.ok) return Number.POSITIVE_INFINITY;
+        const customer = account.customer || {};
+        const balance = Number(customer.creditBalance);
+        const usage = Number(customer.currentUsage);
+        if (!Object.prototype.hasOwnProperty.call(customer, "creditBalance") ||
+            !Object.prototype.hasOwnProperty.call(customer, "currentUsage") ||
+            !Number.isFinite(balance) || !Number.isFinite(usage)) return Number.POSITIVE_INFINITY;
+        return Math.max(0, Math.min(5, balance - usage));
+      };
+      accounts.sort((a, b) => remainingBalance(a) - remainingBalance(b));
       $("railway-list").innerHTML = accounts.map(account => {
         const displayAccount = account.account === "Primary" ? "Twitch Highlights 002" : account.account === "YouTube Uploader" ? "YouTube Uploader 001" : account.account;
         if (!account.ok) return `<article class="railway-card"><h3>${esc(displayAccount)}</h3><div class="railway-error">${esc(account.error || "Не удалось получить данные")}</div></article>`;

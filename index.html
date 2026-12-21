@@ -93,7 +93,7 @@ body[data-theme="dark"] footer{border-color:var(--line)}
     <div class="cards" id="site-list"></div>
   </section>
   <section class="dev-section" aria-labelledby="dev-heading">
-    <div class="section-head"><h2 id="dev-heading">В разработке</h2><span class="count">2 проекта</span></div>
+    <div class="section-head"><h2 id="dev-heading">В разработке</h2><span class="count">1 проект</span></div>
     <div class="cards" id="dev-list"></div>
   </section>
   <section class="railway-section hidden" id="railway-section" aria-labelledby="railway-heading">
@@ -109,10 +109,10 @@ body[data-theme="dark"] footer{border-color:var(--line)}
   const API = "https://oriant-control-api.oriant765.workers.dev";
   const publicSites = [
     {name:"Twitch Highlights",description:"Автоматическая нарезка лучших моментов Twitch-стримов.",url:"https://twitch-highlights.vercel.app/",icon:"✦",label:"Открыть сайт"},
+    {name:"YouTube Uploader",description:"Загрузка видео на YouTube через удобную панель.",url:"https://youtube-uploader-oriant765.vercel.app/",icon:"▶",label:"Открыть сайт"}
   ];
   const developmentSites = [
-    {name:"Chess Highlights",description:"Создание лучших шахматных моментов из видео.",icon:"♟"},
-    {name:"YouTube Uploader",description:"Загрузка видео на YouTube через удобную панель.",icon:"▶"}
+    {name:"Chess Highlights",description:"Создание лучших шахматных моментов из видео.",icon:"♟"}
   ];
   // Добавляй новые закрытые ссылки сюда — они появятся только после авторизации.
   const privateSites = [
@@ -149,8 +149,7 @@ body[data-theme="dark"] footer{border-color:var(--line)}
   }
   function renderDevelopment() {
     const developmentUrls = {
-      "Chess Highlights":"https://chess-highlights-oriant765.vercel.app/",
-      "YouTube Uploader":"https://youtube-uploader-oriant765.vercel.app/"
+      "Chess Highlights":"https://chess-highlights-oriant765.vercel.app/"
     };
     $("dev-list").innerHTML = developmentSites.map(site => `
       <a class="site-card dev-card" href="${esc(developmentUrls[site.name] || "#")}" target="_blank" rel="noopener noreferrer">

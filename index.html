@@ -187,7 +187,7 @@ body[data-theme="dark"] footer{border-color:var(--line)}
       const result = await api("/api/railway/credits");
       const accounts = result.accounts || [];
       $("railway-list").innerHTML = accounts.map(account => {
-        const displayAccount = account.account === "YouTube Uploader" ? "YouTube Uploader 001" : account.account;
+        const displayAccount = account.account === "Primary" ? "Twitch Highlights 002" : account.account === "YouTube Uploader" ? "YouTube Uploader 001" : account.account;
         if (!account.ok) return `<article class="railway-card"><h3>${esc(displayAccount)}</h3><div class="railway-error">${esc(account.error || "Не удалось получить данные")}</div></article>`;
         const customer = account.customer || {};
         const hasCredit = Object.prototype.hasOwnProperty.call(customer, "creditBalance");

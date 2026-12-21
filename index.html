@@ -120,6 +120,10 @@ body[data-theme="dark"] footer{border-color:var(--line)}
     {name:"Calls Importer",description:"Импорт и обработка записей.",url:"https://oriant765.github.io/PhoneRecord-Importer/",icon:"⇧",label:"Открыть сайт"},
     {name:"Minecraft Server Panel",description:"Панель управления Minecraft-сервером.",url:"https://minecraft-server-panel-oriant765.vercel.app/",icon:"⬡",label:"Открыть панель"}
   ];
+  // Сайты, доступные только владельцу панели.
+  const ownerSites = [
+    {name:"Oriant Photos",description:"Личная галерея для фото и видео.",url:"https://oriant-photos.vercel.app/?utm_source=chatgpt.com",icon:"▧",label:"Открыть сайт"}
+  ];
   const $ = id => document.getElementById(id);
   const themeButton = $("theme-btn");
   function applyTheme(theme) {
@@ -229,7 +233,8 @@ body[data-theme="dark"] footer{border-color:var(--line)}
     try {
       const me = await api("/api/me");
       if (!me.authenticated) return loggedOut();
-      render([...publicSites, ...privateSites]);
+      const isOwner = (me.user?.login || "").toLowerCase() === "oriant765";
+      render([...publicSites, ...privateSites, ...(isOwner ? ownerSites : [])]);
       $("auth-label").textContent = "Вы вошли как " + (me.user?.login || "Oriant");
       $("login-btn").classList.add("hidden");
       $("logout-btn").classList.remove("hidden");
